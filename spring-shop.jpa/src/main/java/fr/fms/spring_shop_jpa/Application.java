@@ -28,11 +28,20 @@ public class Application implements CommandLineRunner {
 		/*
 		//En commentaire sinon ça les crée à chaque fois
 		//Voir le paramètre dans le cours pour supprimer à chaque fois la base
-		categoryRepository.save(new Category("Smartphone"));
-		articleRepository.save(new Article("GalaxyS42", "Samsung", 1000));
-		articleRepository.save(new Article("iPhone 28,5 Perfect Pro Max Super", "Apple", 1000));
+
+
+		Category smartphone = categoryRepository.save(new Category("Smartphone"));
+		Category tablette = categoryRepository.save(new Category("Tablette"));
+		Category pc = categoryRepository.save(new Category("PC"));
+
+		articleRepository.save(new Article("GalaxyS42", "Samsung", 1000, "Samsung GalaxyS42", smartphone));
+		articleRepository.save(new Article("iPhone 28,5 Perfect Pro Max Super", "Apple", 1000, "iPhone 28,5 Perfect Pro Max Super", smartphone));
+		articleRepository.save(new Article("SpaceTab","Samsung", 100, "Samsung SpaceTab",smartphone));
+		articleRepository.save(new Article("ePad","Apple", 99.99, "Apple ePad",tablette));
+		articleRepository.save(new Article("R510","Asus", 2000, "Asus PC R510",pc));
+		articleRepository.save(new Article("F2200X","MSI", 1000, "MSI F2200X",pc));
 		*/
-		articleRepository.save(new Article("GalaxyS38", "Samsung", 500));
+
 
 		System.out.println("Articles de marque Samsung:\n");
 		for (Article article : articleRepository.findByBrand("Samsung")){
@@ -54,6 +63,22 @@ public class Application implements CommandLineRunner {
 			System.out.println(article);
 		}
 
+		System.out.println("Articles par catégorie :\n");
+		for (Article article : articleRepository.findByCategory_Id(7L)){
+			System.out.println(article);
+		}
+
+		//1.2
+		System.out.println("Tous les articles :\n");
+		for (Article article : articleRepository.findAll()){
+			System.out.println(article);
+		}
+
+		//1.3
+		System.out.println("Articles de telle marque et telle description :\n");
+		for (Article article : articleRepository.findByDescriptionAndBrand("samsung", "samsung")){
+			System.out.println(article);
+		}
 
 	}
 }
