@@ -1,4 +1,4 @@
-package fr.fms.spring_shop.jpa.entities;
+package fr.fms.spring_shop_jpa.entities;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
