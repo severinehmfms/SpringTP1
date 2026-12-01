@@ -3,14 +3,10 @@ package fr.fms.spring_shop_jpa.utils;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
-import java.util.Date;
+import java.util.*;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.time.format.ResolverStyle;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Scanner;
-import java.util.Set;
 
 /**
  * Fonctions génériques
@@ -19,13 +15,15 @@ public class Functions {
 
     /**
      * Fonction qui va afficher le menu proposé à l'utilisateur (en paramètre)
+     * @param scanner (Scanner)
      * @param menu (String[])
-     * @return  la saisie de l'utilisateur (int)
+     * @param messageSortie (String)
+     * @return la saisie de l'utilisateur (int)
      */
-    public static int ask_user_choice(Scanner scanner, String[] menu) {
+    public static int ask_user_choice(Scanner scanner, String[] menu, String messageSortie) {
         //On récupère le tableau correspondant au menu en paramètre et on construit la chaine qui va bien
         String menuStr = "\nMENU :\n";
-        menuStr += 0 + ": Quitter \n";
+        menuStr += 0 + ": "+messageSortie+" \n";
         for (int i = 0; i < menu.length; i++) {
             menuStr += i+1 + ": " + menu[i] + "\n";
         }
@@ -33,6 +31,17 @@ public class Functions {
         //On récupère la saisie de l'utilisateur entre 0 et la taille du menu
         int choiceInt = Functions.input_int(scanner, menuStr, 0, menu.length);
         return choiceInt;
+    }
+
+    /**
+     * Fonction qui va afficher le menu proposé à l'utilisateur (en paramètre) avec Quitter comme message de sortie par défaut
+     * @param scanner
+     * @param menu
+     * @return
+     */
+    public static int ask_user_choice(Scanner scanner, String[] menu) {
+        String messageSortie = "QUITTER";
+        return ask_user_choice(scanner,menu,messageSortie);
     }
 
 
@@ -82,6 +91,64 @@ public class Functions {
             }
         }
         return input_int_user;
+    }
+
+    public static int input_int(Scanner scanner, String prompt, List<Integer> authorized_ids) {
+
+        int input_int_user = 0;
+        boolean is_valid_input = false;
+
+        while (!is_valid_input) {
+            System.out.println(prompt);
+            String input_user = scanner.nextLine();
+
+            if (!input_user.matches("\\d+")) {
+                System.out.println("ERREUR - Vous devez saisir un entier.");
+
+            } else {
+                input_int_user = Integer.parseInt(input_user);
+
+                if (!authorized_ids.contains(input_int_user)) {
+                    System.out.println("ERREUR - Cet ID n'existe pas dans la liste.");
+
+                } else {
+                    is_valid_input = true;
+                }
+            }
+        }
+
+        return input_int_user;
+    }
+
+    public static long input_long(Scanner scanner, String prompt, List<Long> authorized_ids) {
+
+        long input_long_user = 0;
+        boolean is_valid_input = false;
+
+        while (!is_valid_input) {
+            System.out.println(prompt);
+            String input_user = scanner.nextLine();
+
+            if (!input_user.matches("\\d+")) {
+                System.out.println("ERREUR - Vous devez saisir un entier.");
+
+            } else {
+                try {
+                    input_long_user = Long.parseLong(input_user);
+
+                    if (!authorized_ids.contains(input_long_user)) {
+                        System.out.println("ERREUR - Cet ID n'existe pas dans la liste.");
+                    } else {
+                        is_valid_input = true;
+                    }
+
+                } catch (NumberFormatException e) {
+                    System.out.println("ERREUR - Le nombre saisi est trop grand.");
+                }
+            }
+        }
+
+        return input_long_user;
     }
 
     /**
@@ -210,15 +277,21 @@ public class Functions {
         return input_user;
     }
 
-
-    public static String input_string_pagination(Scanner scanner, String prompt) {
+    /**
+     * Fonction qui permet de demander une saisie à l'utilisateur
+     * @param scanner
+     * @param prompt
+     * @param isEmptyAutorise : true si on accepte une chaine vide
+     * @return
+     */
+    public static String input_string(Scanner scanner, String prompt, boolean isEmptyAutorise) {
         boolean is_input_ok = false;
         String input_user = "";
         while (!is_input_ok) {
             System.out.println(prompt);
             input_user = scanner.nextLine();
 
-            if (input_user.trim().isEmpty()) {
+            if (!isEmptyAutorise && input_user.trim().isEmpty()) {
                 System.out.println("ERREUR - La saisie ne peut pas être à vide");
                 is_input_ok = false;
             }else {
@@ -227,7 +300,6 @@ public class Functions {
         }
         return input_user;
     }
-
 
     /**
      * Fonction qui permet de demander une saisie à l'utilisateur : Les attendus pour oui ou non sont stockés dans les ensembles yes_answers et no_answers

@@ -3,12 +3,14 @@ package fr.fms.spring_shop_jpa;
 import fr.fms.spring_shop_jpa.dao.ArticleRepository;
 import fr.fms.spring_shop_jpa.dao.CategoryRepository;
 import fr.fms.spring_shop_jpa.entities.Article;
+import fr.fms.spring_shop_jpa.entities.Category;
 import fr.fms.spring_shop_jpa.services.ArticleService;
 import fr.fms.spring_shop_jpa.services.CategoryService;
 import fr.fms.spring_shop_jpa.utils.Functions;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Component;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
@@ -45,10 +47,8 @@ public class ConsoleMenu {
      * Méthode qui permet d'afficher tous les articles, avec pagination
      */
     public void showAllArticlesWithPagination(){
-
-        //Tant qu'on a pas choisi EXIT on FAIT
         String choice_user = "";
-        String prompt = "EXIT pour sortir de la pagination\n" +
+        String prompt = "EXIT pour retourner au menu précédent\n" +
                 "PREV pour afficher la page précédente\n" +
                 "NEXT pour afficher la page suivante\n" +
                 "PAGE puis chiffre x pour afficher x articles par page\n";
@@ -56,6 +56,7 @@ public class ConsoleMenu {
         int numPage = 1;    //Numéro de page doit être entre 1 et le nombre d'articles divisé par le nombre d'éléments par page -1
         int pageSize = 5;   //Peut changer suivant le choix de l'utilisateur
 
+        //Tant que l'utilisateur n'a pas choisi EXIT on FAIT
         while (!choice_user.equals("EXIT")) {
             //On affiche les articles correspondant à la pagination
             System.out.println("Liste des articles avec pagination");
@@ -88,7 +89,7 @@ public class ConsoleMenu {
                     + page.getTotalElements());
 
             //On demande à l'utilisateur son choix par rapport au menu proposé
-            choice_user = Functions.input_string_pagination(scanner, prompt);
+            choice_user = Functions.input_string(scanner, prompt);
 
             //On récupère la commande
             String commande = "";
@@ -127,6 +128,70 @@ public class ConsoleMenu {
     }
 
 
+    public List<Category> getArticlesList(){
+        return categoryService.getAllCategories();
+    }
+
+    public void addArticle(){
+        System.out.println("********* Informations sur le nouvel article *********");
+        String name = Functions.input_string(scanner, "Entrez le nom de l'article", true);
+        String description = Functions.input_string(scanner, "Entrez la description de l'article", true);
+        String brand = Functions.input_string(scanner, "Entrez la marque de l'article", true);
+        double price = Functions.input_double(scanner, "Entrez le prix de l'article");
+        //On propose le choix de la catégorie parmi ceux existants
+        List<Category> listCategories = getArticlesList();
+        for (Category c : listCategories) {
+            System.out.println("Id : " + c.getId() + " - Nom : " + c.getName() + "\n");
+        }
+        List<Long> authorized_ids = new ArrayList<>();
+        //On récupère la liste des id autorisés pour la catégorie
+        for (Category c : listCategories) {
+            authorized_ids.add(c.getId());
+        }
+        long numCategory = Functions.input_long(scanner, "Entrez le numéro de catégorie de l'article parmi ceux ci-dessus", authorized_ids);
+
+        //TODO Ajouter l'article avec toutes les informations
+
+    }
+
+    public void updateArticle(){
+
+    }
+
+    public void delArticle(){
+
+    }
+
+
+    public void gestionArticles(){
+        System.out.println("Gestion des articles");
+        String[] sousmenu = {
+                "Ajouter un article",
+                "Modifier un article",
+                "Supprimer un article",
+        };
+
+        int choice_user = -1;
+        while (choice_user != 0) {
+            //On demande à l'utilisateur son choix par rapport au menu proposé
+            choice_user = Functions.ask_user_choice(scanner, sousmenu, "Retour au menu précédent");
+            switch(choice_user) {
+                case 1:
+                    addArticle();
+                    break;
+                case 2:
+                    updateArticle();
+                    break;
+                case 3:
+                    delArticle();
+                    break;
+                case 0:
+                    System.out.println("Au-revoir et à bientôt !");
+                    break;
+            }
+
+        }
+    }
 
     public void afficherMenu() {
         String[] menu = {
@@ -136,9 +201,6 @@ public class ConsoleMenu {
                 "Gestion des catégories (ajout, modifier, supprimer)",
                 "Afficher tous les articles d'une catégorie"
         };
-
-        String numAccount;
-        double amount;
 
         int choice_user = -1;
         while (choice_user != 0) {
@@ -156,9 +218,7 @@ public class ConsoleMenu {
                     break;
                 case 3:
                     //Gestion des articles (ajouter, supprimer, modifier)
-                    System.out.println("Gestion des articles");
-
-
+                    gestionArticles();
                     break;
                 case 4:
                     //Gestion des catégories (ajouter, supprimer, modifier)
