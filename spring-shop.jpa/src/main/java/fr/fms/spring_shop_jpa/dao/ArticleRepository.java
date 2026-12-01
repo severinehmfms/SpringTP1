@@ -23,13 +23,13 @@ public interface ArticleRepository extends JpaRepository<Article, Long>, PagingA
     @Query("select A from Article A where A.brand like %:x% and A.price > :y")
     public List<Article> searchArticles(@Param("x") String keyword, @Param("y")double price);
 
-    List<Article> findByCategory_Id(Long id);
+    public List<Article> findByCategory_Id(Long id);
 
-    List<Article> findByDescriptionAndBrand(String description, String brand);
+    public List<Article> findByDescriptionAndBrand(String description, String brand);
 
-    Article findById(double id);
+    public Article findById(double id);
 
-    List<Article> findTop5ByOrderByDescriptionAsc();
+    public List<Article> findTop5ByOrderByDescriptionAsc();
 
     // On crée une méthode spéciale pour gérer la pagination
     Page<Article> findAll(Pageable pageable);

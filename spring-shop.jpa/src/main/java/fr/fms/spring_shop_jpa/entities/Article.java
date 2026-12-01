@@ -3,6 +3,7 @@ package fr.fms.spring_shop_jpa.entities;
 import jakarta.persistence.*;
 
 import java.io.Serializable;
+import java.util.Optional;
 
 @Entity
 public class Article implements Serializable {

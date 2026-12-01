@@ -39,20 +39,33 @@ public class ArticleService {
         return articleRepository.findAll(pageable);
     }
 
+    // Ajouter un article
+    public Article addArticle(Article article) {
+        articleRepository.save(article);
+        return article;
+    }
+
+    //Retourne la liste des articles par catégorie
+    public List<Article> getListArticlesByCategory(long id_category){
+        return articleRepository.findByCategory_Id(id_category);
+    }
+
 /*
     // Récupérer un article par son ID
     public Optional<Article> getArticleById(Long id) {
+        return articleRepository.findBy(id);
+    }*/
 
-    }
+/*
 
-    // Ajouter un article
-    public Article addArticle(Article article) {
-
-    }
-
-    // Modifier un article
+    // Modifier un article TODO
     public Article updateArticle(Long id, Article article) {
-
+        if (article != null) {
+            article.setName("Test modif");
+            article.save(article);
+        }else{
+            System.out.println("Cet article n'existe pas");
+        }
     }
 
     // Supprimer un article par son ID
