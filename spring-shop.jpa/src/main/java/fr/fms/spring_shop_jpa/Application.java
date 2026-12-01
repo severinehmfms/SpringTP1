@@ -118,8 +118,22 @@ public class Application implements CommandLineRunner {
 		Article articleNew = new Article("Iphone 32", "Apple", 1000, "Encore un iphone", smartphone);
 		//this.modifierArticle(30L, articleNew); //En fait je me suis compliquée la vie
 
-		
+		//1.6 : Ajouter des moyens pour afficher les noms des catégories classés par ordre croissant puis décroissant
+		System.out.println("Toutes les catégories par ordre croissant :\n");
+		for (Category category : categoryRepository.findAllByOrderByNameAsc()){
+			System.out.println(category.getName());
+		}
 
+		System.out.println("Toutes les catégories par ordre décroissant :\n");
+		for (Category category : categoryRepository.findAllByOrderByNameDesc()){
+			System.out.println(category.getName());
+		}
+
+		//1.7 : Ajouter une méthode de votre choix
+		System.out.println("Les 5 premiers articles triés par description :\n");
+		for (Article article : articleRepository.findTop5ByOrderByDescriptionAsc()){
+			System.out.println(article.getName());
+		}
 
 	}
 }
