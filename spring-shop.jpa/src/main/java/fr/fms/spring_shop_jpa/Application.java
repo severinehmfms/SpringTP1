@@ -25,7 +25,6 @@ public class Application implements CommandLineRunner {
 
 	private final ConsoleMenu consoleMenu;
 
-
 	public Application(ArticleRepository articleRepository, CategoryRepository categoryRepository, ArticleService articleService, CategoryService categoryService, ConsoleMenu consoleMenu){
 		this.articleRepository = articleRepository;
 		this.categoryRepository = categoryRepository;
