@@ -18,16 +18,20 @@ public class Application implements CommandLineRunner {
 	private final ArticleRepository articleRepository;
 	private final CategoryRepository categoryRepository;
 
-	public Application(ArticleRepository articleRepository, CategoryRepository categoryRepository){
+	private final ConsoleMenu consoleMenu;
+
+
+	public Application(ArticleRepository articleRepository, CategoryRepository categoryRepository, ConsoleMenu consoleMenu){
 		this.articleRepository = articleRepository;
 		this.categoryRepository = categoryRepository;
-	}
+        this.consoleMenu = consoleMenu;
+    }
 
 	public static void main(String[] args) {
 		SpringApplication.run(Application.class, args);
 	}
 
-	public Article modifierArticle(Long id, Article articleModifie) {
+	/*public Article modifierArticle(Long id, Article articleModifie) {
 
 		Article article = this.articleRepository.findById(id)
 				.orElseThrow(() -> new RuntimeException("Article introuvable"));
@@ -39,7 +43,7 @@ public class Application implements CommandLineRunner {
 		article.setCategory(articleModifie.getCategory());
 
 		return articleRepository.save(article);
-	}
+	}*/
 
 	@Override
 	public void run(String... args){
@@ -134,6 +138,8 @@ public class Application implements CommandLineRunner {
 		for (Article article : articleRepository.findTop5ByOrderByDescriptionAsc()){
 			System.out.println(article.getName());
 		}
+
+		consoleMenu.afficherMenu();
 
 	}
 }
