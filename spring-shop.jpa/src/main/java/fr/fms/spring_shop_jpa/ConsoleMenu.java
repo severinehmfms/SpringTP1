@@ -50,7 +50,7 @@ public class ConsoleMenu {
         String choice_user = "";
         String prompt = "EXIT pour sortir de la pagination\n" +
                 "PREV pour afficher la page précédente\n" +
-                "NEXT pour afficher la page suivante\n " +
+                "NEXT pour afficher la page suivante\n" +
                 "PAGE puis chiffre x pour afficher x articles par page\n";
 
         int numPage = 1;    //Numéro de page doit être entre 1 et le nombre d'articles divisé par le nombre d'éléments par page -1
@@ -79,9 +79,6 @@ public class ConsoleMenu {
                         article.getCategory().getName()
                 );
             }
-            /*for (Article article : page.getContent()) {
-                System.out.println(article);
-            }*/
 
             // Informations de pagination
             System.out.println("Page " + (page.getNumber() + 1)
@@ -93,9 +90,39 @@ public class ConsoleMenu {
             //On demande à l'utilisateur son choix par rapport au menu proposé
             choice_user = Functions.input_string_pagination(scanner, prompt);
 
-            //TODO On modifie les informations de pagination suivant la saisie de l'utilisateur
+            //On récupère la commande
+            String commande = "";
+            if (choice_user.length() >= 4) {
+                commande = choice_user.substring(0, 4);
+            }
 
-
+            //On modifie le numéro de page suivant la commande de l'utilisateur
+            switch(commande) {
+                case "PREV":
+                    if (page.hasPrevious())
+                        numPage--;
+                    break;
+                case "NEXT":
+                    if (page.hasNext())
+                        numPage++;
+                    break;
+                //Si le choix de l'utilisateur est PAGE, on récupère le nombre d'articles par page
+                case "PAGE":
+                    String[] elements = choice_user.split("\\s+");
+                    if (elements.length == 2) {
+                        try {
+                            pageSize = Integer.parseInt(elements[1]);
+                        } catch (NumberFormatException e) {
+                            System.out.println("ERREUR : Vous devez saisir un nombre d'articles par page valide.");
+                        }
+                    } else {
+                        System.out.println("ERREUR : Syntaxe attendue : PAGE suivi du nombre d'articles par page.");
+                    }
+                    break;
+                //Retour au menu précédent
+                case "QUIT":
+                    break;
+            }
         }
     }
 

@@ -52,6 +52,25 @@ public class Application implements CommandLineRunner {
 		articleRepository.save(new Article("R510","Asus", 2000, "Asus PC R510",pc));
 		articleRepository.save(new Article("F2200X","MSI", 1000, "MSI F2200X",pc));
 
+		articleRepository.save(new Article("GalaxyS42", "Samsung", 1000, "Samsung GalaxyS42", smartphone));
+		articleRepository.save(new Article("iPhone 28,5 Perfect Pro Max Super", "Apple", 1000, "iPhone 28,5 Perfect Pro Max Super", smartphone));
+		articleRepository.save(new Article("SpaceTab","Samsung", 100, "Samsung SpaceTab",smartphone));
+		articleRepository.save(new Article("ePad","Apple", 99.99, "Apple ePad",tablette));
+		articleRepository.save(new Article("R510","Asus", 2000, "Asus PC R510",pc));
+		articleRepository.save(new Article("F2200X","MSI", 1000, "MSI F2200X",pc));
+
+		articleRepository.save(new Article("GalaxyS42", "Samsung", 1000, "Samsung GalaxyS42", smartphone));
+		articleRepository.save(new Article("iPhone 28,5 Perfect Pro Max Super", "Apple", 1000, "iPhone 28,5 Perfect Pro Max Super", smartphone));
+		articleRepository.save(new Article("SpaceTab","Samsung", 100, "Samsung SpaceTab",smartphone));
+		articleRepository.save(new Article("ePad","Apple", 99.99, "Apple ePad",tablette));
+		articleRepository.save(new Article("R510","Asus", 2000, "Asus PC R510",pc));
+		articleRepository.save(new Article("F2200X","MSI", 1000, "MSI F2200X",pc));
+
+		articleRepository.save(new Article("GalaxyS42", "Samsung", 1000, "Samsung GalaxyS42", smartphone));
+		articleRepository.save(new Article("iPhone 28,5 Perfect Pro Max Super", "Apple", 1000, "iPhone 28,5 Perfect Pro Max Super", smartphone));
+		articleRepository.save(new Article("SpaceTab","Samsung", 100, "Samsung SpaceTab",smartphone));
+		articleRepository.save(new Article("ePad","Apple", 99.99, "Apple ePad",tablette));
+
 	}
 
 	@Override
