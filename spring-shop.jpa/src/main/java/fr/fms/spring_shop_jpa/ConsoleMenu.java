@@ -25,11 +25,11 @@ public class ConsoleMenu {
 
     public void afficherMenu() {
         String[] menu = {
-                "Afficher la liste des clients",
-                "Afficher les comptes d'un client",
-                "Effectuer un dépôt",
-                "Effectuer un retrait",
-                "Afficher l'historique des opérations d'un compte"
+                "Afficher la liste des articles",
+                "Afficher la liste des articles avec pagination",
+                "Gestion des articles (ajout, modifier, supprimer)",
+                "Gestion des catégories (ajout, modifier, supprimer)",
+                "Afficher tous les articles d'une catégorie"
         };
 
         String numAccount;
@@ -62,6 +62,12 @@ public class ConsoleMenu {
                 case 4:
                     //Gestion des catégories (ajouter, supprimer, modifier)
                     System.out.println("Gestion des catégories");
+
+
+                    break;
+                case 5:
+                    //Afficher tous les articles d'une catégorie
+                    System.out.println("Afficher tous les articles d'une catégorie");
 
 
                     break;
