@@ -6,6 +6,7 @@ import fr.fms.spring_shop_jpa.entities.Article;
 import fr.fms.spring_shop_jpa.services.ArticleService;
 import fr.fms.spring_shop_jpa.services.CategoryService;
 import fr.fms.spring_shop_jpa.utils.Functions;
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -20,19 +21,85 @@ public class ConsoleMenu {
 
     private final Scanner scanner = new Scanner(System.in);
 
-
+    /**
+     * Constructeur
+     * @param articleService
+     * @param categoryService
+     */
     public ConsoleMenu(ArticleService articleService, CategoryService categoryService) {
         this.articleService = articleService;
         this.categoryService = categoryService;
     }
 
+    /**
+     * Méthode qui permet d'afficher tous les articles, sans pagination
+     */
     public void showAllArticles(){
-        //Afficher tous les articles en base
         System.out.println("Liste des articles : ");
-        for (Article article : articleService.getAllArticles()){
+        for (Article article : articleService.getAllArticles()) {
             System.out.println(article);
         }
     }
+
+    /**
+     * Méthode qui permet d'afficher tous les articles, avec pagination
+     */
+    public void showAllArticlesWithPagination(){
+
+        //Tant qu'on a pas choisi EXIT on FAIT
+        String choice_user = "";
+        String prompt = "EXIT pour sortir de la pagination\n" +
+                "PREV pour afficher la page précédente\n" +
+                "NEXT pour afficher la page suivante\n " +
+                "PAGE puis chiffre x pour afficher x articles par page\n";
+
+        int numPage = 1;    //Numéro de page doit être entre 1 et le nombre d'articles divisé par le nombre d'éléments par page -1
+        int pageSize = 5;   //Peut changer suivant le choix de l'utilisateur
+
+        while (!choice_user.equals("EXIT")) {
+            //On affiche les articles correspondant à la pagination
+            System.out.println("Liste des articles avec pagination");
+
+            // Récupération de la page
+            Page<Article> page = articleService.getAllArticlesWithPagination(numPage - 1, pageSize);
+
+            // Affichage des articles de façon jolie
+            System.out.println("\nArticles");
+            System.out.println("---------------------------------------------------------------------------------------------------------------------------------------");
+            System.out.printf("%-10s %-30s  %-35s  %-10s %-20s %s%n", "Identifiant", "Nom", "Description", "Marque", "Prix", "Catégorie");
+            System.out.println("----------------------------------------------------------------------------------------------------------------------------------------");
+
+            for (Article article : page.getContent()) {
+                System.out.printf("%-10s %-30s %-35s %-10s %-20s %s%n",
+                        article.getId(),
+                        article.getName(),
+                        article.getDescription(),
+                        article.getBrand(),
+                        article.getPrice(),
+                        article.getCategory().getName()
+                );
+            }
+            /*for (Article article : page.getContent()) {
+                System.out.println(article);
+            }*/
+
+            // Informations de pagination
+            System.out.println("Page " + (page.getNumber() + 1)
+                    + " / " + page.getTotalPages());
+
+            System.out.println("Nombre total d'articles : "
+                    + page.getTotalElements());
+
+            //On demande à l'utilisateur son choix par rapport au menu proposé
+            choice_user = Functions.input_string_pagination(scanner, prompt);
+
+            //TODO On modifie les informations de pagination suivant la saisie de l'utilisateur
+
+
+        }
+    }
+
+
 
     public void afficherMenu() {
         String[] menu = {
@@ -58,7 +125,7 @@ public class ConsoleMenu {
                     //Afficher tous les articles en base sous forme de page (si nb d’articles par page = 5 et que j’ai 14 articles,
                     // les pages 1 et 2 affichent 5 articles chacune et la page 3 affiche 4 articles),
                     // on doit pouvoir naviguer d’une page à l’autre …
-                    System.out.println("Liste des articles avec pagination");
+                    showAllArticlesWithPagination();
                     break;
                 case 3:
                     //Gestion des articles (ajouter, supprimer, modifier)

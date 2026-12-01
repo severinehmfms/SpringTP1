@@ -62,9 +62,7 @@ public class Application implements CommandLineRunner {
 		//Exercice 1
 		//articleService.exercice1();
 
-
-
+		//On affiche le menu
 		consoleMenu.afficherMenu();
-
 	}
 }

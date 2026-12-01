@@ -3,6 +3,10 @@ package fr.fms.spring_shop_jpa.services;
 import fr.fms.spring_shop_jpa.dao.ArticleRepository;
 import fr.fms.spring_shop_jpa.entities.Article;
 import fr.fms.spring_shop_jpa.entities.Category;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -23,6 +27,16 @@ public class ArticleService {
     // Récupérer tous les articles
     public List<Article> getAllArticles() {
         return articleRepository.findAll();
+    }
+
+    // Récupérer tous les articles, avec pagination
+    public Page<Article> getAllArticlesWithPagination(int numPage, int pageSize) {
+        Pageable pageable = PageRequest.of(
+                numPage,
+                pageSize,
+                Sort.by("id")
+        );
+        return articleRepository.findAll(pageable);
     }
 
 /*

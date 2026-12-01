@@ -1,13 +1,20 @@
 package fr.fms.spring_shop_jpa.dao;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import fr.fms.spring_shop_jpa.entities.Article;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.PagingAndSortingRepository;
 import org.springframework.data.repository.query.Param;
 
 import java.util.List;
 
-public interface ArticleRepository extends JpaRepository<Article, Long> {
+/**
+ * DAO : on hérite de PagingAndSortingRepository pour pouvoir ajouter la pagination pour les résultats
+ * Source : https://www.baeldung.com/spring-data-jpa-pagination-sorting
+ */
+public interface ArticleRepository extends JpaRepository<Article, Long>, PagingAndSortingRepository<Article, Long> {
     public List<Article> findByBrand(String brand);
     public List<Article> findByBrandContains(String brand);
     public List<Article> findByBrandAndPrice(String brand, double price);
@@ -24,6 +31,7 @@ public interface ArticleRepository extends JpaRepository<Article, Long> {
 
     List<Article> findTop5ByOrderByDescriptionAsc();
 
-
+    // On crée une méthode spéciale pour gérer la pagination
+    Page<Article> findAll(Pageable pageable);
 
 }
