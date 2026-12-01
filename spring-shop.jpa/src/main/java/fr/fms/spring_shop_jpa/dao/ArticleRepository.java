@@ -21,4 +21,10 @@ public interface ArticleRepository extends JpaRepository<Article, Long> {
     List<Article> findByDescriptionAndBrand(String description, String brand);
 
 
+    Article findById(double id);
+
+
+
+
+
 }

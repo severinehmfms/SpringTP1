@@ -8,6 +8,10 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
+import java.util.Optional;
+
+import static java.rmi.server.LogStream.log;
+
 @SpringBootApplication
 public class Application implements CommandLineRunner {
 
@@ -23,12 +27,25 @@ public class Application implements CommandLineRunner {
 		SpringApplication.run(Application.class, args);
 	}
 
+	public Article modifierArticle(Long id, Article articleModifie) {
+
+		Article article = this.articleRepository.findById(id)
+				.orElseThrow(() -> new RuntimeException("Article introuvable"));
+
+		article.setName(articleModifie.getName());
+		article.setDescription(articleModifie.getDescription());
+		article.setPrice(articleModifie.getPrice());
+		article.setBrand(articleModifie.getBrand());
+		article.setCategory(articleModifie.getCategory());
+
+		return articleRepository.save(article);
+	}
+
 	@Override
 	public void run(String... args){
 		/*
 		//En commentaire sinon ça les crée à chaque fois
 		//Voir le paramètre dans le cours pour supprimer à chaque fois la base
-
 
 		Category smartphone = categoryRepository.save(new Category("Smartphone"));
 		Category tablette = categoryRepository.save(new Category("Tablette"));
@@ -41,7 +58,6 @@ public class Application implements CommandLineRunner {
 		articleRepository.save(new Article("R510","Asus", 2000, "Asus PC R510",pc));
 		articleRepository.save(new Article("F2200X","MSI", 1000, "MSI F2200X",pc));
 		*/
-
 
 		System.out.println("Articles de marque Samsung:\n");
 		for (Article article : articleRepository.findByBrand("Samsung")){
@@ -68,17 +84,42 @@ public class Application implements CommandLineRunner {
 			System.out.println(article);
 		}
 
-		//1.2
+		//1.2 Trouver 2 moyens pour récupérer et afficher sur la console un article en base puis, dans un second temps, afficher tous les articles en base.
 		System.out.println("Tous les articles :\n");
+		log("Tous les articles");
 		for (Article article : articleRepository.findAll()){
 			System.out.println(article);
 		}
 
-		//1.3
+		//1.3 Ajouter une méthode qui permette de renvoyer tous les articles contenants telle description et telle marque.
 		System.out.println("Articles de telle marque et telle description :\n");
-		for (Article article : articleRepository.findByDescriptionAndBrand("samsung", "samsung")){
+		for (Article article : articleRepository.findByDescriptionAndBrand("Samsung GalaxyS42", "Samsung")){
 			System.out.println(article);
 		}
+
+		//1.4 : Ajouter une méthode qui permet de supprimer un article à partir de l’id
+		// D'après la doc d'Anaïs il ne faut pas redéclarer cette méthode dans le repository (existe déjà de base)
+		//articleRepository.deleteById(29L);
+
+		//1.5 : Ajouter une méthode qui permet de mettre à jour un article à partir de l’id
+		/*Article existing = articleRepository.findById(30L);
+		if (existing != null) {
+			existing.setName("Galaxy S 30");
+			articleRepository.update(existing);
+			System.out.println("\nAfter Update:");
+			System.out.println(existing);
+		}*/
+
+		Article articleTestSave = articleRepository.findById(30L);
+		articleTestSave.setName("Test modif");
+		articleRepository.save(articleTestSave);
+
+		Category smartphone = categoryRepository.findById(12);
+		Article articleNew = new Article("Iphone 32", "Apple", 1000, "Encore un iphone", smartphone);
+		//this.modifierArticle(30L, articleNew); //En fait je me suis compliquée la vie
+
+		
+
 
 	}
 }
