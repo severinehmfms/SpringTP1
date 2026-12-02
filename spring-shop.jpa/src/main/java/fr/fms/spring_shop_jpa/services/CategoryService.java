@@ -64,4 +64,30 @@ public class CategoryService {
     }
 
 
+    /**
+     * Fonction pour la modification d'une catégorie
+     * @param id
+     * @param name
+     * @return
+     */
+    public Category updateCategory(Long id, String name) {
+        // On récupère l'article ou on déclenche une exception
+        Category categoryFound = categoryRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Catégorie introuvable"));
+
+        // Traitement de l'article
+        categoryFound.setName(name);
+        categoryRepository.save(categoryFound);
+
+        return categoryFound;
+    }
+
+    /**
+     * Fonction pour la suppression d'une catégorie
+     * @param id
+     */
+    public void deleteCategory(Long id) {
+        categoryRepository.deleteById(id);
+    }
+
 }

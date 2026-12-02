@@ -308,9 +308,23 @@ public class ConsoleMenu {
      * Méthode supression d'une catégorie
      */
     public void delCategory(){
+        System.out.println("********* Suppression d'une catégorie *********");
+        //On affiche la liste des catégories
+        showAllCategories();
+        //On demande à l'utilisateur quel article il souhaite modifier (id)
+        List<Long> authorizedIds = categoryService.getCategoriesIdList();
+        long idCategory = Functions.input_long(scanner, "Entrez le numéro de la catégorie parmi celles citées ci-dessus :", authorizedIds);
+        //On récupère la catégorie associée à ce numéro
+        Category categoryToDel = categoryService.getCategoryById(idCategory)
+                .orElseThrow(() -> new RuntimeException("Catégorie introuvable"));
 
+        //Demande de confirmation
+        if (Functions.input_yes_no(scanner, "Êtes-vous sûr de vouloir supprimer cette catégorie ? ")){
+            categoryService.deleteCategory(idCategory);
+        }else{
+            System.out.println("La catégorie n'a pas été supprimée.");
+        }
     }
-
 
     /**
      * Fonction qui permet de gérer le sous menu de la gestion des catégories
@@ -370,6 +384,7 @@ public class ConsoleMenu {
                     gestionArticles();
                     break;
                 case 4:
+                    //Gestion des catégories (ajouter, supprimer, modifier)
                     gestionCategories();
                     break;
                 case 5:
