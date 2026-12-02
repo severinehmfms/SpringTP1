@@ -22,20 +22,36 @@ public class ArticleService {
 
     private final CategoryService categoryService;
 
-    // Injection du Repository par constructeur
+    /**
+     * Constructeur avec injection du Repository, et du service pour les catégories
+     * @param articleRepository
+     * @param categoryService
+     */
     public ArticleService(ArticleRepository articleRepository, CategoryService categoryService) {
         this.articleRepository = articleRepository;
         this.categoryService = categoryService;
     }
 
-    // Récupérer tous les articles
+    /**
+     * Fonction qui va retourner un article à partir de son id
+     * @param id
+     * @return Optional<Article>
+     */
+    public Optional<Article> getArticleById(Long id) {
+        return articleRepository.findById(id);
+    }
+
+    /**
+     * Fonction qui va retourner la liste de tous les articles
+     * @return List<Article>
+     */
     public List<Article> getAllArticles() {
         return articleRepository.findAll();
     }
 
     /**
-     * Fonction qui va retourner la liste des id des articles (pour les contrôles)
-     * @return
+     * Fonction qui va retourner la liste des id de tous les articles (pour les contrôles)
+     * @return List<Long>
      */
     public List<Long> getArticlesIdList(){
         //List<Article> listArticles = getAllArticles();
@@ -47,7 +63,12 @@ public class ArticleService {
         return authorized_ids;
     }
 
-    // Récupérer tous les articles, avec pagination
+    /**
+     * Fonction qui va retourner la liste des articles, en gérant la pagination
+     * @param numPage
+     * @param pageSize
+     * @return Page<Article>
+     */
     public Page<Article> getAllArticlesWithPagination(int numPage, int pageSize) {
         Pageable pageable = PageRequest.of(
                 numPage,
@@ -57,23 +78,33 @@ public class ArticleService {
         return articleRepository.findAll(pageable);
     }
 
-    // Ajouter un article
+    /**
+     * Fonction qui retourne la liste des articles pour la catégorie dont l'id est passé en paramètre
+     */
+    public List<Article> getListArticlesByCategory(long id_category){
+        return articleRepository.findByCategory_Id(id_category);
+    }
+
+    /**
+     * Fonction pour l'ajout d'un nouvel article
+     * @param article
+     * @return Article
+     */
     public Article addArticle(Article article) {
         articleRepository.save(article);
         return article;
     }
 
-    //Retourne la liste des articles par catégorie
-    public List<Article> getListArticlesByCategory(long id_category){
-        return articleRepository.findByCategory_Id(id_category);
-    }
-
-    // Récupérer un article par son ID
-    public Optional<Article> getArticleById(Long id) {
-        return articleRepository.findById(id);
-    }
-
-    // Modifier un article
+    /**
+     * Fonction pour la modification d'un article existant
+     * @param id
+     * @param name
+     * @param description
+     * @param brand
+     * @param price
+     * @param category
+     * @return Article
+     */
     public Article updateArticle(Long id, String name, String description, String brand, double price, Category category) {
         // On récupère l'article ou on déclenche une exception
         Article articleFound = articleRepository.findById(id)
@@ -94,13 +125,16 @@ public class ArticleService {
         return articleFound;
     }
 
-    // Supprimer un article par son ID
+    /**
+     * Fonction pour la suppression d'un article
+     * @param id
+     */
     public void deleteArticle(Long id) {
         articleRepository.deleteById(id);
     }
 
     /**
-     * Correspond à l'exercice 1
+     * Correspond à l'exercice 1 (pour garder le code)
      */
     public void exercice1(){
         System.out.println("Articles de marque Samsung:\n");
@@ -183,7 +217,5 @@ public class ArticleService {
             System.out.println(article.getName());
         }
     }
-
-
 
 }

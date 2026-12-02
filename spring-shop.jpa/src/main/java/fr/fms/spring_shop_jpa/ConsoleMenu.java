@@ -146,7 +146,7 @@ public class ConsoleMenu {
     }
 
     /**
-     * Méthode qui permet de demander à l'utilisateur de créer un nouvel article
+     * Méthode pour la création d'un nouvel article
      */
     public void addArticle(){
         System.out.println("********* Informations sur le nouvel article *********");
@@ -169,6 +169,9 @@ public class ConsoleMenu {
         articleToCreate = articleService.addArticle(articleToCreate);
     }
 
+    /**
+     * Méthode pour la modification d'un article existant
+     */
     public void updateArticle(){
         System.out.println("********* Modification d'un article *********");
         //On affiche la liste des articles
@@ -267,10 +270,76 @@ public class ConsoleMenu {
                     delArticle();
                     break;
                 case 0:
-                    System.out.println("Au-revoir et à bientôt !");
                     break;
             }
+        }
+    }
 
+    /**
+     * Méthode création d'une nouvelle catégorie
+     */
+    public void addCategory(){
+        System.out.println("********* Nouvelle catégorie *********");
+        String name = Functions.input_string(scanner, "Entrez le nom de la catégorie", false);
+        Category categoryToCreate = new Category(name);
+        //On ajoute l'article en base
+        categoryToCreate = categoryService.addCategory(categoryToCreate);
+    }
+
+    /**
+     * Méthode modification d'une catégorie
+     */
+    public void updateCategory(){
+        //On affiche la liste des catégories
+        showAllCategories();
+        //On propose le choix de la catégorie parmi ceux existants
+        List<Long> authorized_ids = categoryService.getCategoriesIdList();
+        long numCategory = Functions.input_long(scanner, "Entrez le numéro de catégorie de l'article que vous souhaitez modifier", authorized_ids);
+        //On récupère la catégorie correspondant à l'id rentré par l'utilisateur
+        Category category = categoryService.getCategoryById(numCategory)
+                .orElseThrow(() -> new RuntimeException("Catégorie introuvable"));
+        //On demande à l'utilisateur le nouveau nom de la catégorie
+        String name = Functions.input_string(scanner, "Entrez le nouveau nom de la catégorie", false);
+        //On modifie la catégorie en base
+        //categoryToCreate = categoryService.addCategory(categoryToCreate);
+    }
+
+    /**
+     * Méthode supression d'une catégorie
+     */
+    public void delCategory(){
+
+    }
+
+
+    /**
+     * Fonction qui permet de gérer le sous menu de la gestion des catégories
+     */
+    public void gestionCategories(){
+        System.out.println("Gestion des catégories");
+        String[] sousmenu = {
+                "Ajouter une catégorie",
+                "Modifier une catégorie",
+                "Supprimer une catégorie",
+        };
+
+        int choice_user = -1;
+        while (choice_user != 0) {
+            //On demande à l'utilisateur son choix par rapport au menu proposé
+            choice_user = Functions.ask_user_choice(scanner, sousmenu, "Retour au menu précédent");
+            switch(choice_user) {
+                case 1:
+                    addCategory();
+                    break;
+                case 2:
+                    updateCategory();
+                    break;
+                case 3:
+                    delCategory();
+                    break;
+                case 0:
+                    break;
+            }
         }
     }
 

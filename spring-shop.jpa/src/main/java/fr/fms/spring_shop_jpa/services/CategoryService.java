@@ -13,22 +13,34 @@ public class CategoryService {
 
     private final CategoryRepository categoryRepository;
 
+    /**
+     * Constructeur avec injection du Repository
+     * @param categoryRepository
+     */
     public CategoryService(CategoryRepository categoryRepository) {
         this.categoryRepository = categoryRepository;
     }
 
-    public List<Category> getAllCategories() {
-        return categoryRepository.findAllByOrderByNameAsc();
-    }
-
-    // Récupérer un article par son ID
+    /**
+     * Fonction qui retourne une catégorie à partir de son id
+     * @param id
+     * @return Optional<Category>
+     */
     public Optional<Category> getCategoryById(Long id) {
         return categoryRepository.findById(id);
     }
 
     /**
+     * Fonction qui retourne la liste de toutes les catégories
+     * @return List<Category>
+     */
+    public List<Category> getAllCategories() {
+        return categoryRepository.findAllByOrderByNameAsc();
+    }
+
+    /**
      * Fonction qui va retourner la liste des id des catégories (pour les contrôles)
-     * @return
+     * @return List<Long>
      */
     public List<Long> getCategoriesIdList(){
         List<Category> listCategories = getAllCategories();
@@ -39,5 +51,8 @@ public class CategoryService {
         }
         return authorized_ids;
     }
+
+
+
 
 }
