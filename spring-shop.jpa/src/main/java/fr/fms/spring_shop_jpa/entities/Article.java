@@ -79,6 +79,7 @@ public class Article implements Serializable {
                         ", name='" + name + '\'' +
                         ", brand='" + brand + '\'' +
                         ", price=" + price +
+                        ", category=" + category.getName() +
                         '}';
         }
 }

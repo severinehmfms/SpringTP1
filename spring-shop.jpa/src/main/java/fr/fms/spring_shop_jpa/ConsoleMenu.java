@@ -35,13 +35,29 @@ public class ConsoleMenu {
     }
 
     /**
-     * Méthode qui permet d'afficher tous les articles, sans pagination
+     * Fonction qui permet d'afficher tous les articles, sans pagination
      */
     public void showAllArticles(){
         System.out.println("Liste des articles : ");
-        for (Article article : articleService.getAllArticles()) {
+        showTabArticles(articleService.getAllArticles(),"Tous les articles");
+        /*for (Article article : articleService.getAllArticles()) {
             System.out.println(article);
-        }
+        }*/
+    }
+
+    /**
+     * Fonction qui permet d'afficher tous les articles d'une catégorie
+     */
+    public void showArticlesByCategory(){
+        System.out.println("********* Affichage des articles par catégorie *********");
+        //On propose le choix de la catégorie parmi ceux existants
+        List<Long> authorized_ids = categoryService.getCategoriesIdList();
+        long numCategory = Functions.input_long(scanner, "Entrez le numéro de la catégorie parmi ceux cités ci-dessus :", authorized_ids);
+
+        showTabArticles(articleService.getListArticlesByCategory(numCategory),"Articles de la catégorie n°"+numCategory);
+        /*for (Article article : articleService.getListArticlesByCategory(numCategory)) {
+            System.out.println(article);
+        }*/
     }
 
     /**
@@ -65,22 +81,8 @@ public class ConsoleMenu {
             // Récupération de la page
             Page<Article> page = articleService.getAllArticlesWithPagination(numPage - 1, pageSize);
 
-            // Affichage des articles de façon jolie
-            System.out.println("\nArticles");
-            System.out.println("---------------------------------------------------------------------------------------------------------------------------------------");
-            System.out.printf("%-10s %-30s  %-35s  %-10s %-20s %s%n", "Identifiant", "Nom", "Description", "Marque", "Prix", "Catégorie");
-            System.out.println("----------------------------------------------------------------------------------------------------------------------------------------");
-
-            for (Article article : page.getContent()) {
-                System.out.printf("%-10s %-30s %-35s %-10s %-20s %s%n",
-                        article.getId(),
-                        article.getName(),
-                        article.getDescription(),
-                        article.getBrand(),
-                        article.getPrice(),
-                        article.getCategory().getName()
-                );
-            }
+            //Affichage des articles
+            showTabArticles(page.getContent(),"Articles ");
 
             // Informations de pagination
             System.out.println("Page " + (page.getNumber() + 1)
@@ -90,7 +92,9 @@ public class ConsoleMenu {
                     + page.getTotalElements());
 
             //On demande à l'utilisateur son choix par rapport au menu proposé
-            choice_user = Functions.input_string(scanner, prompt);
+            String[] authorizedCommands = { "PAGE", "PREV", "NEXT", "EXIT", "MENU"};;
+            choice_user = Functions.input_string(scanner, prompt, authorizedCommands);
+            //choice_user = Functions.input_string(scanner, prompt);
 
             //On récupère la commande
             String commande = "";
@@ -100,6 +104,9 @@ public class ConsoleMenu {
 
             //On modifie le numéro de page suivant la commande de l'utilisateur
             switch(commande) {
+                case "MENU":
+                    System.out.println(prompt);
+                    break;
                 case "PREV":
                     if (page.hasPrevious())
                         numPage--;
@@ -155,6 +162,28 @@ public class ConsoleMenu {
 
     }
 
+    /**
+     * Fonction qui affiche la liste des articles en paramètres dans un joli tableau
+     * @param listArticles
+     */
+    public void showTabArticles(List<Article> listArticles,String titre){
+        // Affichage des articles de façon jolie
+        System.out.println("\n" + titre);
+        System.out.println("---------------------------------------------------------------------------------------------------------------------------------------");
+        System.out.printf("%-10s %-30s  %-35s  %-10s %-20s %s%n", "Identifiant", "Nom", "Description", "Marque", "Prix", "Catégorie");
+        System.out.println("----------------------------------------------------------------------------------------------------------------------------------------");
+
+        for (Article article : listArticles) {
+            System.out.printf("%-10s %-30s %-35s %-10s %-20s %s%n",
+                    article.getId(),
+                    article.getName(),
+                    article.getDescription(),
+                    article.getBrand(),
+                    article.getPrice(),
+                    article.getCategory().getName()
+            );
+        }
+    }
 
     public void gestionArticles(){
         System.out.println("Gestion des articles");
@@ -201,12 +230,11 @@ public class ConsoleMenu {
             choice_user = Functions.ask_user_choice(scanner, menu);
             switch(choice_user) {
                 case 1:
+                    //Afficher tous les articles
                     showAllArticles();
                     break;
                 case 2:
-                    //Afficher tous les articles en base sous forme de page (si nb d’articles par page = 5 et que j’ai 14 articles,
-                    // les pages 1 et 2 affichent 5 articles chacune et la page 3 affiche 4 articles),
-                    // on doit pouvoir naviguer d’une page à l’autre …
+                    //Afficher tous les articles avec pagination
                     showAllArticlesWithPagination();
                     break;
                 case 3:
@@ -214,16 +242,14 @@ public class ConsoleMenu {
                     gestionArticles();
                     break;
                 case 4:
-                    //Gestion des catégories (ajouter, supprimer, modifier)
+                    //TODO A implémenter : Gestion des catégories (ajouter, supprimer, modifier)
                     System.out.println("Gestion des catégories");
 
 
                     break;
                 case 5:
                     //Afficher tous les articles d'une catégorie
-                    System.out.println("Afficher tous les articles d'une catégorie");
-
-
+                    showArticlesByCategory();
                     break;
                 case 0:
                     System.out.println("Au-revoir et à bientôt !");

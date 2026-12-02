@@ -302,6 +302,57 @@ public class Functions {
     }
 
     /**
+     * Fonction qui permet de demander une saisie parmi des commandes autorisées
+     * @param scanner
+     * @param prompt
+     * @param authorizedCommands : tableau des commandes autorisées
+     * @return
+     */
+    public static String input_string(Scanner scanner, String prompt, String[] authorizedCommands) {
+
+        boolean is_input_ok = false;
+        String input_user = "";
+
+        while (!is_input_ok) {
+            System.out.println(prompt);
+            input_user = scanner.nextLine().trim().toUpperCase();
+
+            // Cas particulier de la commande PAGE suivie d'un numéro
+            if (input_user.startsWith("PAGE ")) {
+                String pageNumber = input_user.substring(5).trim();
+
+                try {
+                    int page = Integer.parseInt(pageNumber);
+
+                    if (page > 0) {
+                        is_input_ok = true;
+                    } else {
+                        System.out.println("ERREUR - Le numéro de page doit être positif.");
+                    }
+
+                } catch (NumberFormatException e) {
+                    System.out.println("ERREUR - Numéro de page invalide.");
+                }
+
+            } else {
+                // Vérification des commandes autorisées
+                for (String command : authorizedCommands) {
+                    if (input_user.equals(command)) {
+                        is_input_ok = true;
+                        break;
+                    }
+                }
+
+                if (!is_input_ok) {
+                    System.out.println("ERREUR - Commande invalide.");
+                }
+            }
+        }
+
+        return input_user;
+    }
+
+    /**
      * Fonction qui permet de demander une saisie à l'utilisateur : Les attendus pour oui ou non sont stockés dans les ensembles yes_answers et no_answers
      * prompt = Prompt qui demande à l'utilisateur de saisir
      */
