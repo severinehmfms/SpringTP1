@@ -32,9 +32,6 @@ public class CategoryService {
      */
     public List<Long> getCategoriesIdList(){
         List<Category> listCategories = getAllCategories();
-        for (Category c : listCategories) {
-            System.out.println("Id : " + c.getId() + " - Nom : " + c.getName() + "\n");
-        }
         List<Long> authorized_ids = new ArrayList<>();
         //On récupère la liste des id autorisés pour la catégorie
         for (Category c : listCategories) {

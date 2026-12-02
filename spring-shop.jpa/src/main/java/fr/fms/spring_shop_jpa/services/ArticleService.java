@@ -9,6 +9,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -19,14 +20,31 @@ public class ArticleService {
 
     private final ArticleRepository articleRepository;
 
+    private final CategoryService categoryService;
+
     // Injection du Repository par constructeur
-    public ArticleService(ArticleRepository articleRepository) {
+    public ArticleService(ArticleRepository articleRepository, CategoryService categoryService) {
         this.articleRepository = articleRepository;
+        this.categoryService = categoryService;
     }
 
     // Récupérer tous les articles
     public List<Article> getAllArticles() {
         return articleRepository.findAll();
+    }
+
+    /**
+     * Fonction qui va retourner la liste des id des articles (pour les contrôles)
+     * @return
+     */
+    public List<Long> getArticlesIdList(){
+        //List<Article> listArticles = getAllArticles();
+        List<Long> authorized_ids = new ArrayList<>();
+        //On récupère la liste des id autorisés pour la catégorie
+        for (Article a : getAllArticles()) {
+            authorized_ids.add(a.getId());
+        }
+        return authorized_ids;
     }
 
     // Récupérer tous les articles, avec pagination
@@ -50,28 +68,36 @@ public class ArticleService {
         return articleRepository.findByCategory_Id(id_category);
     }
 
-/*
     // Récupérer un article par son ID
     public Optional<Article> getArticleById(Long id) {
-        return articleRepository.findBy(id);
-    }*/
+        return articleRepository.findById(id);
+    }
 
-/*
+    // Modifier un article
+    public Article updateArticle(Long id, String name, String description, String brand, double price, Category category) {
+        // On récupère l'article ou on déclenche une exception
+        Article articleFound = articleRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Article introuvable"));
 
-    // Modifier un article TODO
-    public Article updateArticle(Long id, Article article) {
-        if (article != null) {
-            article.setName("Test modif");
-            article.save(article);
-        }else{
-            System.out.println("Cet article n'existe pas");
-        }
+        // On récupère la catégorie ou on déclenche une exception
+        /*Category category = categoryService.getCategoryById(idCategory)
+                .orElseThrow(() -> new RuntimeException("Catégorie introuvable"));*/
+
+        // Traitement de l'article
+        articleFound.setName(name);
+        articleFound.setDescription(description);
+        articleFound.setBrand(brand);
+        articleFound.setPrice(price);
+        articleFound.setCategory(category);
+        articleRepository.save(articleFound);
+
+        return articleFound;
     }
 
     // Supprimer un article par son ID
     public void deleteArticle(Long id) {
 
-    }*/
+    }
 
     /**
      * Correspond à l'exercice 1

@@ -38,11 +38,19 @@ public class ConsoleMenu {
      * Fonction qui permet d'afficher tous les articles, sans pagination
      */
     public void showAllArticles(){
-        System.out.println("Liste des articles : ");
-        showTabArticles(articleService.getAllArticles(),"Tous les articles");
+        showTabArticles(articleService.getAllArticles(),"Liste des articles");
         /*for (Article article : articleService.getAllArticles()) {
             System.out.println(article);
         }*/
+    }
+
+    /**
+     * Fonction qui affiche la liste des catégories
+     */
+    public void showAllCategories(){
+        for (Category c : categoryService.getAllCategories()) {
+            System.out.println("Id : " + c.getId() + " - Nom : " + c.getName() + "\n");
+        }
     }
 
     /**
@@ -50,10 +58,12 @@ public class ConsoleMenu {
      */
     public void showArticlesByCategory(){
         System.out.println("********* Affichage des articles par catégorie *********");
+        //On affiche la liste des catégories
+        showAllCategories();
         //On propose le choix de la catégorie parmi ceux existants
         List<Long> authorized_ids = categoryService.getCategoriesIdList();
         long numCategory = Functions.input_long(scanner, "Entrez le numéro de la catégorie parmi ceux cités ci-dessus :", authorized_ids);
-
+        //On affiche le tableau de ces articles
         showTabArticles(articleService.getListArticlesByCategory(numCategory),"Articles de la catégorie n°"+numCategory);
         /*for (Article article : articleService.getListArticlesByCategory(numCategory)) {
             System.out.println(article);
@@ -135,12 +145,17 @@ public class ConsoleMenu {
         }
     }
 
+    /**
+     * Méthode qui permet de demander à l'utilisateur de créer un nouvel article
+     */
     public void addArticle(){
         System.out.println("********* Informations sur le nouvel article *********");
         String name = Functions.input_string(scanner, "Entrez le nom de l'article", true);
         String description = Functions.input_string(scanner, "Entrez la description de l'article", true);
         String brand = Functions.input_string(scanner, "Entrez la marque de l'article", true);
         double price = Functions.input_double(scanner, "Entrez le prix de l'article");
+        //On affiche la liste des catégories
+        showAllCategories();
         //On propose le choix de la catégorie parmi ceux existants
         List<Long> authorized_ids = categoryService.getCategoriesIdList();
         long numCategory = Functions.input_long(scanner, "Entrez le numéro de catégorie de l'article parmi ceux ci-dessus", authorized_ids);
@@ -155,7 +170,29 @@ public class ConsoleMenu {
     }
 
     public void updateArticle(){
+        System.out.println("********* Modification d'un article *********");
+        //On affiche la liste des articles
+        showAllArticles();
+        //On demande à l'utilisateur quel article il souhaite modifier (id)
+        List<Long> authorizedIds = articleService.getArticlesIdList();
+        long numArticle = Functions.input_long(scanner, "Entrez le numéro de l'article parmi ceux cités ci-dessus :", authorizedIds);
 
+        //On demande ensuite à l'utilisateur la valeur de chaque champ et la catégorie de l'article modifié
+        String name = Functions.input_string(scanner, "Entrez le nom de l'article", true);
+        String description = Functions.input_string(scanner, "Entrez la description de l'article", true);
+        String brand = Functions.input_string(scanner, "Entrez la marque de l'article", true);
+        double price = Functions.input_double(scanner, "Entrez le prix de l'article");
+        //On affiche la liste des catégories
+        showAllCategories();
+        //On propose le choix de la catégorie parmi ceux existants
+        List<Long> authorized_ids = categoryService.getCategoriesIdList();
+        long numCategory = Functions.input_long(scanner, "Entrez le numéro de catégorie de l'article parmi ceux ci-dessus", authorized_ids);
+        //On récupère la catégorie correspondant à l'id rentré par l'utilisateur
+        //Optional<Category> category = categoryService.getCategoryById(numCategory);
+        Category category = categoryService.getCategoryById(numCategory)
+                .orElseThrow(() -> new RuntimeException("Catégorie introuvable"));
+        //On enregistre en base
+        articleService.updateArticle(numArticle, name, description, brand,price,category);
     }
 
     public void delArticle(){
@@ -185,6 +222,9 @@ public class ConsoleMenu {
         }
     }
 
+    /**
+     * Fonction qui permet de gérer le sous menu de la gestion des articles
+     */
     public void gestionArticles(){
         System.out.println("Gestion des articles");
         String[] sousmenu = {
