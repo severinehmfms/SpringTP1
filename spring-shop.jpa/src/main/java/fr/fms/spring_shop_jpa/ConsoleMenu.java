@@ -151,11 +151,13 @@ public class ConsoleMenu {
         }
         long numCategory = Functions.input_long(scanner, "Entrez le numéro de catégorie de l'article parmi ceux ci-dessus", authorized_ids);
         //TODO Récupérer d'abord la catégorie correspondant à cet id
-        Optional<Category> category = categoryService.getCategoryById(numCategory);
-        //TODO Ensuite on crée l'article voir comment faire avec optional
-        //Article articleToCreate = new Article(name,brand,price,description,category);
-        //TODO Ensuite on ajoute l'article en base
-        //articleToCreate = articleService.addArticle(articleToCreate);
+        //Optional<Category> category = categoryService.getCategoryById(numCategory);
+        Category category = categoryService.getCategoryById(numCategory)
+                .orElseThrow(() -> new RuntimeException("Catégorie introuvable"));
+        //Ensuite on crée l'article
+        Article articleToCreate = new Article(name,brand,price,description,category);
+        //Ensuite on ajoute l'article en base
+        articleToCreate = articleService.addArticle(articleToCreate);
     }
 
     public void updateArticle(){
