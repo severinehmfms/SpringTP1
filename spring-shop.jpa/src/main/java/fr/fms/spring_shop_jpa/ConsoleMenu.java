@@ -195,8 +195,27 @@ public class ConsoleMenu {
         articleService.updateArticle(numArticle, name, description, brand,price,category);
     }
 
+    /**
+     * Supprimer un article
+     */
     public void delArticle(){
+        System.out.println("********* Suppression d'un article *********");
+        //On affiche la liste des articles
+        showAllArticles();
+        //On demande à l'utilisateur quel article il souhaite modifier (id)
+        List<Long> authorizedIds = articleService.getArticlesIdList();
+        long idArticle = Functions.input_long(scanner, "Entrez le numéro de l'article parmi ceux cités ci-dessus :", authorizedIds);
+        //On récupère l'article associé à ce numéro
+        Article articleToDel = articleService.getArticleById(idArticle)
+                .orElseThrow(() -> new RuntimeException("Article introuvable"));
 
+        //Demande de confirmation
+        //idArticle
+        if (Functions.input_yes_no(scanner, "Êtes-vous sûr de vouloir supprimer cet article ? ")){
+            articleService.deleteArticle(idArticle);
+        }else{
+            System.out.println("L'article n'a pas été supprimé.");
+        }
     }
 
     /**

@@ -96,7 +96,7 @@ public class ArticleService {
 
     // Supprimer un article par son ID
     public void deleteArticle(Long id) {
-
+        articleRepository.deleteById(id);
     }
 
     /**
