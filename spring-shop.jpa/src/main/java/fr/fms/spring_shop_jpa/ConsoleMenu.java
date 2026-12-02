@@ -128,11 +128,6 @@ public class ConsoleMenu {
         }
     }
 
-
-    public List<Category> getArticlesList(){
-        return categoryService.getAllCategories();
-    }
-
     public void addArticle(){
         System.out.println("********* Informations sur le nouvel article *********");
         String name = Functions.input_string(scanner, "Entrez le nom de l'article", true);
@@ -140,23 +135,15 @@ public class ConsoleMenu {
         String brand = Functions.input_string(scanner, "Entrez la marque de l'article", true);
         double price = Functions.input_double(scanner, "Entrez le prix de l'article");
         //On propose le choix de la catégorie parmi ceux existants
-        List<Category> listCategories = getArticlesList();
-        for (Category c : listCategories) {
-            System.out.println("Id : " + c.getId() + " - Nom : " + c.getName() + "\n");
-        }
-        List<Long> authorized_ids = new ArrayList<>();
-        //On récupère la liste des id autorisés pour la catégorie
-        for (Category c : listCategories) {
-            authorized_ids.add(c.getId());
-        }
+        List<Long> authorized_ids = categoryService.getCategoriesIdList();
         long numCategory = Functions.input_long(scanner, "Entrez le numéro de catégorie de l'article parmi ceux ci-dessus", authorized_ids);
-        //TODO Récupérer d'abord la catégorie correspondant à cet id
+        //On récupère la catégorie correspondant à l'id rentré par l'utilisateur
         //Optional<Category> category = categoryService.getCategoryById(numCategory);
         Category category = categoryService.getCategoryById(numCategory)
                 .orElseThrow(() -> new RuntimeException("Catégorie introuvable"));
-        //Ensuite on crée l'article
+        //On crée l'article
         Article articleToCreate = new Article(name,brand,price,description,category);
-        //Ensuite on ajoute l'article en base
+        //On ajoute l'article en base
         articleToCreate = articleService.addArticle(articleToCreate);
     }
 
