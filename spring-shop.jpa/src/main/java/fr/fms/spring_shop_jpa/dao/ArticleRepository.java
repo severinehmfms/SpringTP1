@@ -15,6 +15,8 @@ import java.util.List;
  * Source : https://www.baeldung.com/spring-data-jpa-pagination-sorting
  */
 public interface ArticleRepository extends JpaRepository<Article, Long>, PagingAndSortingRepository<Article, Long> {
+
+    //Recherches
     public List<Article> findByBrand(String brand);
     public List<Article> findByBrandContains(String brand);
     public List<Article> findByBrandAndPrice(String brand, double price);

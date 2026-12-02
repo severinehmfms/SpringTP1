@@ -370,10 +370,7 @@ public class ConsoleMenu {
                     gestionArticles();
                     break;
                 case 4:
-                    //TODO A implémenter : Gestion des catégories (ajouter, supprimer, modifier)
-                    System.out.println("Gestion des catégories");
-
-
+                    gestionCategories();
                     break;
                 case 5:
                     //Afficher tous les articles d'une catégorie

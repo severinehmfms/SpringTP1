@@ -1,6 +1,7 @@
 package fr.fms.spring_shop_jpa.services;
 
 import fr.fms.spring_shop_jpa.dao.CategoryRepository;
+import fr.fms.spring_shop_jpa.entities.Article;
 import fr.fms.spring_shop_jpa.entities.Category;
 import org.springframework.stereotype.Service;
 
@@ -35,7 +36,7 @@ public class CategoryService {
      * @return List<Category>
      */
     public List<Category> getAllCategories() {
-        return categoryRepository.findAllByOrderByNameAsc();
+        return categoryRepository.findAllByOrderByIdAsc();
     }
 
     /**
@@ -52,7 +53,15 @@ public class CategoryService {
         return authorized_ids;
     }
 
-
+    /**
+     * Fonction pour l'ajout d'une nouvelle catégorie
+     * @param category
+     * @return Category
+     */
+    public Category addCategory(Category category) {
+        categoryRepository.save(category);
+        return category;
+    }
 
 
 }
